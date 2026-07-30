@@ -1,0 +1,52 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="container main-content">
+  <div class="form-container">
+    <h1>Admin Login</h1>
+    <p class="form-subtitle">Restricted area — administrators only.</p>
+
+    <% if (errors && errors.length > 0) { %>
+      <div class="alert alert-error">
+        <ul>
+          <% errors.forEach(function(error) { %>
+            <li><%= error %></li>
+          <% }); %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form action="/admin/login" method="POST" class="form">
+      <div class="form-group">
+        <label for="email">Admin Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          value="<%= typeof formData !== 'undefined' && formData.email ? formData.email : '' %>"
+          required
+          placeholder="admin@hotel.com"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          required
+          placeholder="Enter admin password"
+        />
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Log In</button>
+    </form>
+
+    <p class="form-footer">
+      <a href="/login">Guest Login</a> &middot; <a href="/rooms">Home</a>
+    </p>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

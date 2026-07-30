@@ -1,0 +1,123 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="container main-content">
+  <a href="/admin/rooms" class="btn btn-secondary">&larr; Back to Rooms</a>
+
+  <div class="form-container">
+    <h1>Add New Room</h1>
+
+    <% if (errors && errors.length > 0) { %>
+      <div class="alert alert-error">
+        <ul>
+          <% errors.forEach(function(error) { %>
+            <li><%= error %></li>
+          <% }); %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form action="/admin/rooms/add" method="POST" class="form">
+      <div class="form-group">
+        <label for="roomNumber">Room Number</label>
+        <input
+          type="text"
+          id="roomNumber"
+          name="roomNumber"
+          value="<%= typeof formData !== 'undefined' && formData.roomNumber ? formData.roomNumber : '' %>"
+          required
+          placeholder="e.g. 101"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="roomType">Room Type</label>
+        <select id="roomType" name="roomType" required>
+          <option value="">Select Type</option>
+          <option value="Single" <%= typeof formData !== 'undefined' && formData.roomType === 'Single' ? 'selected' : '' %>>Single</option>
+          <option value="Double" <%= typeof formData !== 'undefined' && formData.roomType === 'Double' ? 'selected' : '' %>>Double</option>
+          <option value="Suite" <%= typeof formData !== 'undefined' && formData.roomType === 'Suite' ? 'selected' : '' %>>Suite</option>
+          <option value="Deluxe" <%= typeof formData !== 'undefined' && formData.roomType === 'Deluxe' ? 'selected' : '' %>>Deluxe</option>
+          <option value="Penthouse" <%= typeof formData !== 'undefined' && formData.roomType === 'Penthouse' ? 'selected' : '' %>>Penthouse</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="title">Room Title</label>
+        <input
+          type="text"
+          id="title"
+          name="title"
+          value="<%= typeof formData !== 'undefined' && formData.title ? formData.title : '' %>"
+          required
+          placeholder="e.g. Ocean View Suite"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description (optional)</label>
+        <textarea
+          id="description"
+          name="description"
+          rows="4"
+          placeholder="Describe the room features..."
+        ><%= typeof formData !== 'undefined' && formData.description ? formData.description : '' %></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="pricePerNight">Price per Night ($)</label>
+          <input
+            type="number"
+            id="pricePerNight"
+            name="pricePerNight"
+            value="<%= typeof formData !== 'undefined' && formData.pricePerNight ? formData.pricePerNight : '' %>"
+            required
+            min="0"
+            step="0.01"
+            placeholder="150.00"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="capacity">Capacity (guests)</label>
+          <input
+            type="number"
+            id="capacity"
+            name="capacity"
+            value="<%= typeof formData !== 'undefined' && formData.capacity ? formData.capacity : '' %>"
+            required
+            min="1"
+            placeholder="2"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="amenities">Amenities (comma-separated, optional)</label>
+        <input
+          type="text"
+          id="amenities"
+          name="amenities"
+          value="<%= typeof formData !== 'undefined' && formData.amenities ? formData.amenities : '' %>"
+          placeholder="WiFi, Air Conditioning, TV, Mini Bar"
+        />
+      </div>
+
+      <div class="form-group form-checkbox">
+        <label>
+          <input
+            type="checkbox"
+            name="isAvailable"
+            <%= typeof formData !== 'undefined' && formData.isAvailable === true || formData.isAvailable === 'on' ? 'checked' : 'checked' %>
+          />
+          Available for booking
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Add Room</button>
+    </form>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,63 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<main class="container main-content">
+  <h1>My Bookings</h1>
+
+  <% if (success_msg && success_msg.length > 0) { %>
+    <div class="alert alert-success"><%= success_msg %></div>
+  <% } %>
+
+  <% if (error_msg && error_msg.length > 0) { %>
+    <div class="alert alert-error"><%= error_msg %></div>
+  <% } %>
+
+  <% if (bookings && bookings.length > 0) { %>
+    <div class="bookings-list">
+      <% bookings.forEach(function(booking) { %>
+        <div class="booking-card">
+          <div class="booking-card-header">
+            <h3><%= booking.room.title %> (Room <%= booking.room.roomNumber %>)</h3>
+            <span class="badge badge-<%= booking.status === 'cancelled' ? 'danger' : (booking.status === 'checked-out' ? 'secondary' : 'success') %>">
+              <%= booking.status %>
+            </span>
+          </div>
+          <div class="booking-card-body">
+            <div class="booking-dates">
+              <div class="date-item">
+                <span class="date-label">Check-in</span>
+                <span class="date-value"><%= new Date(booking.checkInDate).toLocaleDateString() %></span>
+              </div>
+              <div class="date-item">
+                <span class="date-label">Check-out</span>
+                <span class="date-value"><%= new Date(booking.checkOutDate).toLocaleDateString() %></span>
+              </div>
+              <div class="date-item">
+                <span class="date-label">Nights</span>
+                <span class="date-value"><%= booking.numberOfNights %></span>
+              </div>
+            </div>
+            <div class="booking-total">
+              <strong>Grand Total:</strong> $<%= booking.grandTotal.toFixed(2) %>
+            </div>
+          </div>
+          <div class="booking-card-footer">
+            <a href="/bookings/confirmation/<%= booking._id %>" class="btn btn-secondary btn-sm">View Details</a>
+            <% if (booking.status !== 'cancelled' && booking.status !== 'checked-out' && booking.status !== 'checked-in') { %>
+              <form action="/bookings/cancel/<%= booking._id %>" method="POST" class="inline-form" onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+                <button type="submit" class="btn btn-danger btn-sm">Cancel Booking</button>
+              </form>
+            <% } %>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <div class="empty-state">
+      <p>You have no bookings yet.</p>
+      <a href="/rooms" class="btn btn-primary">Browse Rooms</a>
+    </div>
+  <% } %>
+</main>
+
+<%- include('partials/footer') %>

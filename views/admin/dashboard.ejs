@@ -1,0 +1,77 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="container main-content">
+  <h1>Admin Dashboard</h1>
+
+  <% if (success_msg && success_msg.length > 0) { %>
+    <div class="alert alert-success"><%= success_msg %></div>
+  <% } %>
+
+  <!-- Statistics Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h3>Total Rooms</h3>
+      <p class="stat-value"><%= totalRooms %></p>
+    </div>
+    <div class="stat-card">
+      <h3>Active Bookings</h3>
+      <p class="stat-value"><%= activeBookings %></p>
+    </div>
+    <div class="stat-card">
+      <h3>Occupancy Rate</h3>
+      <p class="stat-value"><%= occupancyRate %>%</p>
+    </div>
+    <div class="stat-card">
+      <h3>Total Guests</h3>
+      <p class="stat-value"><%= totalGuests %></p>
+    </div>
+    <div class="stat-card">
+      <h3>Total Revenue</h3>
+      <p class="stat-value">$<%= totalRevenue.toFixed(2) %></p>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="admin-actions">
+    <a href="/admin/rooms/add" class="btn btn-primary">Add Room</a>
+    <a href="/admin/bookings" class="btn btn-primary">Manage Bookings</a>
+    <a href="/admin/guests" class="btn btn-primary">View Guests</a>
+    <a href="/admin/reports" class="btn btn-primary">Revenue Report</a>
+  </div>
+
+  <!-- Recent Bookings -->
+  <h2>Recent Bookings</h2>
+  <% if (recentBookings && recentBookings.length > 0) { %>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Guest</th>
+          <th>Room</th>
+          <th>Check-in</th>
+          <th>Check-out</th>
+          <th>Status</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% recentBookings.forEach(function(booking) { %>
+          <tr>
+            <td><%= booking._id.toString().slice(-6) %></td>
+            <td><%= booking.user ? booking.user.name : 'N/A' %></td>
+            <td><%= booking.room ? booking.room.title : 'N/A' %></td>
+            <td><%= new Date(booking.checkInDate).toLocaleDateString() %></td>
+            <td><%= new Date(booking.checkOutDate).toLocaleDateString() %></td>
+            <td><span class="badge badge-<%= booking.status === 'cancelled' ? 'danger' : (booking.status === 'checked-out' ? 'secondary' : 'success') %>"><%= booking.status %></span></td>
+            <td>$<%= booking.grandTotal.toFixed(2) %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  <% } else { %>
+    <p>No bookings have been made yet.</p>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>

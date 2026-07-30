@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<main class="container main-content">
+  <div class="error-container">
+    <h1><%= typeof title !== 'undefined' ? title : 'Error' %></h1>
+    <p class="error-message"><%= typeof message !== 'undefined' ? message : 'Something went wrong.' %></p>
+    <a href="/rooms" class="btn btn-primary">Return to Rooms</a>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

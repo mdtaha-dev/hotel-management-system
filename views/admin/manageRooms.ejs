@@ -1,0 +1,64 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="container main-content">
+  <div class="page-header">
+    <h1>Manage Rooms</h1>
+    <a href="/admin/rooms/add" class="btn btn-primary">Add New Room</a>
+  </div>
+
+  <% if (success_msg && success_msg.length > 0) { %>
+    <div class="alert alert-success"><%= success_msg %></div>
+  <% } %>
+
+  <% if (error_msg && error_msg.length > 0) { %>
+    <div class="alert alert-error"><%= error_msg %></div>
+  <% } %>
+
+  <% if (rooms && rooms.length > 0) { %>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Room #</th>
+          <th>Title</th>
+          <th>Type</th>
+          <th>Price/Night</th>
+          <th>Capacity</th>
+          <th>Available</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% rooms.forEach(function(room) { %>
+          <tr>
+            <td><%= room.roomNumber %></td>
+            <td><%= room.title %></td>
+            <td><%= room.roomType %></td>
+            <td>$<%= room.pricePerNight %></td>
+            <td><%= room.capacity %></td>
+            <td>
+              <% if (room.isAvailable) { %>
+                <span class="badge badge-success">Yes</span>
+              <% } else { %>
+                <span class="badge badge-danger">No</span>
+              <% } %>
+            </td>
+            <td class="actions-cell">
+              <a href="/admin/rooms/edit/<%= room._id %>" class="btn btn-secondary btn-sm">Edit</a>
+              <form action="/admin/rooms/delete/<%= room._id %>" method="POST" class="inline-form" onsubmit="return confirm('Delete this room permanently?');">
+                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  <% } else { %>
+    <div class="empty-state">
+      <p>No rooms have been created yet.</p>
+      <a href="/admin/rooms/add" class="btn btn-primary">Add Your First Room</a>
+    </div>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>

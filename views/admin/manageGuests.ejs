@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="container main-content">
+  <h1>Manage Guests</h1>
+
+  <% if (success_msg && success_msg.length > 0) { %>
+    <div class="alert alert-success"><%= success_msg %></div>
+  <% } %>
+
+  <% if (guests && guests.length > 0) { %>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Bookings</th>
+          <th>Member Since</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% guests.forEach(function(guest) { %>
+          <tr>
+            <td><%= guest.name %></td>
+            <td><%= guest.email %></td>
+            <td><%= guest.phone || 'N/A' %></td>
+            <td><%= guest.bookingCount %></td>
+            <td><%= new Date(guest.createdAt).toLocaleDateString() %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  <% } else { %>
+    <div class="empty-state">
+      <p>No guests have registered yet.</p>
+    </div>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,71 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<main class="container main-content">
+  <a href="/rooms/<%= room._id %>" class="btn btn-secondary">&larr; Back to Room Details</a>
+
+  <div class="form-container">
+    <h1>Book: <%= room.title %></h1>
+    <p class="form-subtitle">Room <%= room.roomNumber %> &middot; $<%= room.pricePerNight %> per night</p>
+
+    <% if (errors && errors.length > 0) { %>
+      <div class="alert alert-error">
+        <ul>
+          <% errors.forEach(function(error) { %>
+            <li><%= error %></li>
+          <% }); %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form action="/bookings/new/<%= room._id %>" method="POST" class="form" id="bookingForm">
+      <div class="form-group">
+        <label for="checkInDate">Check-in Date</label>
+        <input
+          type="date"
+          id="checkInDate"
+          name="checkInDate"
+          value="<%= formData.checkInDate %>"
+          required
+          min="<%= new Date().toISOString().split('T')[0] %>"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="checkOutDate">Check-out Date</label>
+        <input
+          type="date"
+          id="checkOutDate"
+          name="checkOutDate"
+          value="<%= formData.checkOutDate %>"
+          required
+          min="<%= new Date().toISOString().split('T')[0] %>"
+        />
+      </div>
+
+      <div id="billPreview" class="bill-preview" style="display: none;">
+        <h3>Bill Summary</h3>
+        <div class="bill-row">
+          <span>Room Price:</span>
+          <span>$<%= room.pricePerNight %> &times; <span id="nightCount">0</span> night(s)</span>
+        </div>
+        <div class="bill-row">
+          <span>Subtotal:</span>
+          <span>$<span id="subtotal">0.00</span></span>
+        </div>
+        <div class="bill-row">
+          <span>Tax (10%):</span>
+          <span>$<span id="taxAmount">0.00</span></span>
+        </div>
+        <div class="bill-row bill-total">
+          <span>Total:</span>
+          <span>$<span id="grandTotal">0.00</span></span>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Confirm Booking</button>
+    </form>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,72 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="container main-content">
+  <h1>Manage Bookings</h1>
+
+  <% if (success_msg && success_msg.length > 0) { %>
+    <div class="alert alert-success"><%= success_msg %></div>
+  <% } %>
+
+  <% if (error_msg && error_msg.length > 0) { %>
+    <div class="alert alert-error"><%= error_msg %></div>
+  <% } %>
+
+  <!-- Status Filter -->
+  <div class="filter-tabs">
+    <a href="/admin/bookings" class="filter-tab <%= currentStatus === 'all' ? 'active' : '' %>">All</a>
+    <a href="/admin/bookings?status=confirmed" class="filter-tab <%= currentStatus === 'confirmed' ? 'active' : '' %>">Confirmed</a>
+    <a href="/admin/bookings?status=checked-in" class="filter-tab <%= currentStatus === 'checked-in' ? 'active' : '' %>">Checked In</a>
+    <a href="/admin/bookings?status=checked-out" class="filter-tab <%= currentStatus === 'checked-out' ? 'active' : '' %>">Checked Out</a>
+    <a href="/admin/bookings?status=cancelled" class="filter-tab <%= currentStatus === 'cancelled' ? 'active' : '' %>">Cancelled</a>
+  </div>
+
+  <% if (bookings && bookings.length > 0) { %>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Booking ID</th>
+          <th>Guest</th>
+          <th>Room</th>
+          <th>Check-in</th>
+          <th>Check-out</th>
+          <th>Nights</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% bookings.forEach(function(booking) { %>
+          <tr>
+            <td><%= booking._id.toString().slice(-8) %></td>
+            <td><%= booking.user ? booking.user.name : 'N/A' %></td>
+            <td><%= booking.room ? booking.room.title : 'N/A' %></td>
+            <td><%= new Date(booking.checkInDate).toLocaleDateString() %></td>
+            <td><%= new Date(booking.checkOutDate).toLocaleDateString() %></td>
+            <td><%= booking.numberOfNights %></td>
+            <td>$<%= booking.grandTotal.toFixed(2) %></td>
+            <td><span class="badge badge-<%= booking.status === 'cancelled' ? 'danger' : (booking.status === 'checked-out' ? 'secondary' : 'success') %>"><%= booking.status %></span></td>
+            <td class="actions-cell">
+              <form action="/admin/bookings/update-status/<%= booking._id %>" method="POST" class="inline-form">
+                <select name="status" class="status-select">
+                  <option value="confirmed" <%= booking.status === 'confirmed' ? 'selected' : '' %>>Confirmed</option>
+                  <option value="checked-in" <%= booking.status === 'checked-in' ? 'selected' : '' %>>Check In</option>
+                  <option value="checked-out" <%= booking.status === 'checked-out' ? 'selected' : '' %>>Check Out</option>
+                  <option value="cancelled" <%= booking.status === 'cancelled' ? 'selected' : '' %>>Cancel</option>
+                </select>
+                <button type="submit" class="btn btn-secondary btn-sm">Update</button>
+              </form>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  <% } else { %>
+    <div class="empty-state">
+      <p>No bookings found for the selected filter.</p>
+    </div>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>

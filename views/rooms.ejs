@@ -1,0 +1,110 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<main class="container main-content">
+  <h1>Browse Our Rooms</h1>
+
+  <% if (success_msg && success_msg.length > 0) { %>
+    <div class="alert alert-success"><%= success_msg %></div>
+  <% } %>
+
+  <!-- Filter Form -->
+  <div class="filter-section">
+    <form action="/rooms" method="GET" class="filter-form">
+      <div class="filter-row">
+        <div class="form-group">
+          <label for="type">Room Type</label>
+          <select id="type" name="type">
+            <option value="all" <%= filters.type === 'all' || !filters.type ? 'selected' : '' %>>All Types</option>
+            <option value="Single" <%= filters.type === 'Single' ? 'selected' : '' %>>Single</option>
+            <option value="Double" <%= filters.type === 'Double' ? 'selected' : '' %>>Double</option>
+            <option value="Suite" <%= filters.type === 'Suite' ? 'selected' : '' %>>Suite</option>
+            <option value="Deluxe" <%= filters.type === 'Deluxe' ? 'selected' : '' %>>Deluxe</option>
+            <option value="Penthouse" <%= filters.type === 'Penthouse' ? 'selected' : '' %>>Penthouse</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="minPrice">Min Price ($)</label>
+          <input
+            type="number"
+            id="minPrice"
+            name="minPrice"
+            value="<%= filters.minPrice || '' %>"
+            min="0"
+            placeholder="0"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="maxPrice">Max Price ($)</label>
+          <input
+            type="number"
+            id="maxPrice"
+            name="maxPrice"
+            value="<%= filters.maxPrice || '' %>"
+            min="0"
+            placeholder="1000"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="checkIn">Check-in Date</label>
+          <input
+            type="date"
+            id="checkIn"
+            name="checkIn"
+            value="<%= filters.checkIn || '' %>"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="checkOut">Check-out Date</label>
+          <input
+            type="date"
+            id="checkOut"
+            name="checkOut"
+            value="<%= filters.checkOut || '' %>"
+          />
+        </div>
+
+        <div class="form-group filter-actions">
+          <button type="submit" class="btn btn-primary">Filter</button>
+          <a href="/rooms" class="btn btn-secondary">Clear</a>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Room Cards -->
+  <% if (rooms && rooms.length > 0) { %>
+    <div class="room-grid">
+      <% rooms.forEach(function(room) { %>
+        <div class="room-card">
+          <div class="room-card-image">
+            <% if (room.imageUrl) { %>
+              <img src="<%= room.imageUrl %>" alt="<%= room.title %>" />
+            <% } else { %>
+              <div class="room-card-placeholder">
+                <span><%= room.roomType %></span>
+              </div>
+            <% } %>
+          </div>
+          <div class="room-card-body">
+            <h3><%= room.title %></h3>
+            <p class="room-card-type"><%= room.roomType %> &middot; Room <%= room.roomNumber %></p>
+            <p class="room-card-price">$<%= room.pricePerNight %> <span>/ night</span></p>
+            <p class="room-card-capacity">Up to <%= room.capacity %> guest<%= room.capacity > 1 ? 's' : '' %></p>
+            <a href="/rooms/<%= room._id %>" class="btn btn-primary">View Details</a>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <div class="empty-state">
+      <p>No rooms match your criteria. Try adjusting the filters.</p>
+    </div>
+  <% } %>
+</main>
+
+<%- include('partials/footer') %>

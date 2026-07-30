@@ -1,0 +1,59 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="container main-content">
+  <h1>Revenue Report</h1>
+
+  <% if (success_msg && success_msg.length > 0) { %>
+    <div class="alert alert-success"><%= success_msg %></div>
+  <% } %>
+
+  <!-- Overall Summary -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h3>Total Revenue</h3>
+      <p class="stat-value">$<%= overallRevenue.toFixed(2) %></p>
+    </div>
+    <div class="stat-card">
+      <h3>Completed Bookings</h3>
+      <p class="stat-value"><%= totalCompletedBookings %></p>
+    </div>
+    <div class="stat-card">
+      <h3>Average Booking Value</h3>
+      <p class="stat-value">$<%= averageBookingValue.toFixed(2) %></p>
+    </div>
+  </div>
+
+  <!-- Monthly Breakdown -->
+  <h2>Monthly Breakdown</h2>
+  <% if (monthlyData && monthlyData.length > 0) { %>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Year</th>
+          <th>Month</th>
+          <th>Bookings</th>
+          <th>Revenue</th>
+          <th>Avg per Booking</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% monthlyData.forEach(function(item) { %>
+          <tr>
+            <td><%= item.year %></td>
+            <td><%= item.month %></td>
+            <td><%= item.totalBookings %></td>
+            <td>$<%= item.totalRevenue.toFixed(2) %></td>
+            <td>$<%= (item.totalRevenue / item.totalBookings).toFixed(2) %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  <% } else { %>
+    <div class="empty-state">
+      <p>No completed bookings yet. Revenue data will appear here once guests check out.</p>
+    </div>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,64 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<main class="container main-content">
+  <a href="/rooms" class="btn btn-secondary">&larr; Back to Rooms</a>
+
+  <div class="room-detail">
+    <div class="room-detail-header">
+      <h1><%= room.title %></h1>
+      <span class="room-type-badge"><%= room.roomType %></span>
+    </div>
+
+    <div class="room-detail-body">
+      <div class="room-detail-info">
+        <div class="info-row">
+          <strong>Room Number:</strong> <%= room.roomNumber %>
+        </div>
+        <div class="info-row">
+          <strong>Price:</strong> $<%= room.pricePerNight %> per night
+        </div>
+        <div class="info-row">
+          <strong>Capacity:</strong> <%= room.capacity %> guest<%= room.capacity > 1 ? 's' : '' %>
+        </div>
+        <div class="info-row">
+          <strong>Status:</strong>
+          <% if (room.isAvailable) { %>
+            <span class="badge badge-success">Available</span>
+          <% } else { %>
+            <span class="badge badge-danger">Unavailable</span>
+          <% } %>
+        </div>
+
+        <% if (room.description) { %>
+          <div class="info-row description">
+            <strong>Description:</strong>
+            <p><%= room.description %></p>
+          </div>
+        <% } %>
+
+        <% if (room.amenities && room.amenities.length > 0) { %>
+          <div class="info-row">
+            <strong>Amenities:</strong>
+            <ul class="amenities-list">
+              <% room.amenities.forEach(function(amenity) { %>
+                <li><%= amenity %></li>
+              <% }); %>
+            </ul>
+          </div>
+        <% } %>
+      </div>
+
+      <div class="room-detail-actions">
+        <% if (currentUser && currentUser.role === 'guest') { %>
+          <a href="/bookings/new/<%= room._id %>" class="btn btn-primary btn-lg">Book This Room</a>
+        <% } else if (!currentUser) { %>
+          <p>Please <a href="/login">log in</a> or <a href="/register">register</a> to book this room.</p>
+          <a href="/login" class="btn btn-primary">Log In to Book</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

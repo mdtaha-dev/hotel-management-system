@@ -1,0 +1,37 @@
+{
+  "name": "hotel-booking-system",
+  "version": "1.0.0",
+  "description": "A full-stack Hotel Booking Management System built with Node.js, Express.js, MongoDB/Mongoose, and EJS.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "seed": "node utils/seedData.js"
+  },
+  "keywords": [
+    "hotel",
+    "booking",
+    "management",
+    "nodejs",
+    "express",
+    "mongodb",
+    "mongoose",
+    "ejs"
+  ],
+  "author": "Developer",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "connect-flash": "^0.1.1",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.0",
+    "express-session": "^1.18.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.6.0",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

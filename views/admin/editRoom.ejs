@@ -1,0 +1,122 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="container main-content">
+  <a href="/admin/rooms" class="btn btn-secondary">&larr; Back to Rooms</a>
+
+  <div class="form-container">
+    <h1>Edit: <%= room.title %></h1>
+
+    <% if (errors && errors.length > 0) { %>
+      <div class="alert alert-error">
+        <ul>
+          <% errors.forEach(function(error) { %>
+            <li><%= error %></li>
+          <% }); %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form action="/admin/rooms/edit/<%= room._id %>" method="POST" class="form">
+      <div class="form-group">
+        <label for="roomNumber">Room Number</label>
+        <input
+          type="text"
+          id="roomNumber"
+          name="roomNumber"
+          value="<%= formData.roomNumber %>"
+          required
+          placeholder="e.g. 101"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="roomType">Room Type</label>
+        <select id="roomType" name="roomType" required>
+          <option value="Single" <%= formData.roomType === 'Single' ? 'selected' : '' %>>Single</option>
+          <option value="Double" <%= formData.roomType === 'Double' ? 'selected' : '' %>>Double</option>
+          <option value="Suite" <%= formData.roomType === 'Suite' ? 'selected' : '' %>>Suite</option>
+          <option value="Deluxe" <%= formData.roomType === 'Deluxe' ? 'selected' : '' %>>Deluxe</option>
+          <option value="Penthouse" <%= formData.roomType === 'Penthouse' ? 'selected' : '' %>>Penthouse</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="title">Room Title</label>
+        <input
+          type="text"
+          id="title"
+          name="title"
+          value="<%= formData.title %>"
+          required
+          placeholder="e.g. Ocean View Suite"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description (optional)</label>
+        <textarea
+          id="description"
+          name="description"
+          rows="4"
+          placeholder="Describe the room features..."
+        ><%= formData.description %></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="pricePerNight">Price per Night ($)</label>
+          <input
+            type="number"
+            id="pricePerNight"
+            name="pricePerNight"
+            value="<%= formData.pricePerNight %>"
+            required
+            min="0"
+            step="0.01"
+            placeholder="150.00"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="capacity">Capacity (guests)</label>
+          <input
+            type="number"
+            id="capacity"
+            name="capacity"
+            value="<%= formData.capacity %>"
+            required
+            min="1"
+            placeholder="2"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="amenities">Amenities (comma-separated, optional)</label>
+        <input
+          type="text"
+          id="amenities"
+          name="amenities"
+          value="<%= formData.amenities %>"
+          placeholder="WiFi, Air Conditioning, TV, Mini Bar"
+        />
+      </div>
+
+      <div class="form-group form-checkbox">
+        <label>
+          <input
+            type="checkbox"
+            name="isAvailable"
+            <%= formData.isAvailable ? 'checked' : '' %>
+          />
+          Available for booking
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Update Room</button>
+    </form>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

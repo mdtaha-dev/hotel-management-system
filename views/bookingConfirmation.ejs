@@ -1,0 +1,65 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<main class="container main-content">
+  <div class="confirmation-container">
+    <div class="confirmation-header">
+      <h1>Booking Confirmed!</h1>
+      <p>Your reservation has been successfully created.</p>
+    </div>
+
+    <div class="confirmation-details">
+      <div class="detail-section">
+        <h3>Booking Reference</h3>
+        <p class="booking-id"><%= booking._id %></p>
+      </div>
+
+      <div class="detail-section">
+        <h3>Guest Information</h3>
+        <p><strong>Name:</strong> <%= booking.user.name %></p>
+        <p><strong>Email:</strong> <%= booking.user.email %></p>
+      </div>
+
+      <div class="detail-section">
+        <h3>Room Information</h3>
+        <p><strong>Room:</strong> <%= booking.room.title %> (Room <%= booking.room.roomNumber %>)</p>
+        <p><strong>Type:</strong> <%= booking.room.roomType %></p>
+        <p><strong>Capacity:</strong> <%= booking.room.capacity %> guest(s)</p>
+      </div>
+
+      <div class="detail-section">
+        <h3>Stay Details</h3>
+        <p><strong>Check-in:</strong> <%= new Date(booking.checkInDate).toLocaleDateString() %></p>
+        <p><strong>Check-out:</strong> <%= new Date(booking.checkOutDate).toLocaleDateString() %></p>
+        <p><strong>Number of Nights:</strong> <%= booking.numberOfNights %></p>
+      </div>
+
+      <div class="detail-section bill-section">
+        <h3>Bill Summary</h3>
+        <div class="bill-row">
+          <span>Room Price ($<%= booking.room.pricePerNight %> &times; <%= booking.numberOfNights %> nights)</span>
+          <span>$<%= booking.totalAmount.toFixed(2) %></span>
+        </div>
+        <div class="bill-row">
+          <span>Tax (10%)</span>
+          <span>$<%= booking.taxAmount.toFixed(2) %></span>
+        </div>
+        <div class="bill-row bill-total">
+          <span>Grand Total</span>
+          <span>$<%= booking.grandTotal.toFixed(2) %></span>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <p><strong>Status:</strong> <span class="badge badge-success"><%= booking.status %></span></p>
+      </div>
+    </div>
+
+    <div class="confirmation-actions">
+      <a href="/bookings/my-bookings" class="btn btn-primary">View My Bookings</a>
+      <a href="/rooms" class="btn btn-secondary">Browse More Rooms</a>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
